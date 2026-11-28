@@ -726,3 +726,22 @@ h3 { font-weight: 700; }
 .ph--empty span { font-family: var(--f-head); font-weight: 900; font-variation-settings: "wdth" 80; text-transform: uppercase;
   font-size: clamp(56px, 8vw, 104px); color: var(--volt); letter-spacing: .02em; line-height: 1; }
 @media (min-width: 1024px) { .roster { grid-template-columns: repeat(5, 1fr); gap: 40px 20px; } }
+
+/* team: competition photos as a collage behind the roster, fading to lavender */
+#team { position: relative; isolation: isolate; overflow: hidden; }
+.team__bg { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: 5fr 3fr 4fr; grid-template-rows: 340px 280px; gap: 6px; pointer-events: none; }
+.team__bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
+.team__bg img:nth-child(1) { grid-row: span 2; }
+.team__bg img:nth-child(4) { grid-row: span 2; }
+.team__bg::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(242, 235, 255, .25) 0, rgba(242, 235, 255, .55) 160px, rgba(242, 235, 255, .93) 420px, var(--lav) 640px),
+              linear-gradient(90deg, rgba(123, 47, 214, .28), rgba(123, 47, 214, 0) 60%); }
+@media (max-width: 759px) {
+  .team__bg { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 180px; }
+  .team__bg img:nth-child(n+4) { display: none; }
+  .team__bg img:nth-child(1) { grid-row: span 2; }
+  .team__bg::after { background: linear-gradient(180deg, rgba(242, 235, 255, .25) 0, rgba(242, 235, 255, .6) 120px, rgba(242, 235, 255, .94) 300px, var(--lav) 420px); }
+}
+@media (min-width: 640px) { .logos { grid-template-columns: repeat(3, 1fr); } }
+.spons-contact { margin-top: clamp(28px, 4vw, 44px); font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-2); }
+.spons-contact a { color: var(--volt); font-weight: 600; overflow-wrap: anywhere; }

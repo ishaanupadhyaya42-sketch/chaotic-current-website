@@ -15,12 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Saira:wdth,wght@75..125,500..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261128c">
+<link rel="stylesheet" href="css/style.css?v=20261128f">
 <link rel="preload" as="image" href="assets/photos/pit-1400.webp" imagesrcset="assets/photos/pit-800.webp 800w, assets/photos/pit-1400.webp 1400w, assets/photos/pit-2200.webp 2200w" imagesizes="100vw">
 <script>document.documentElement.classList.add('js')</script>
-<script src="js/main.js?v=20261128c" defer></script>
-<script src="js/ftcscout.js?v=20261128c" defer></script>
-<script src="js/portal.js?v=20261128c" defer></script>
+<script src="js/main.js?v=20261128f" defer></script>
+<script src="js/ftcscout.js?v=20261128f" defer></script>
+<script src="js/portal.js?v=20261128f" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,19 +105,6 @@
     </div>
   </section>
 
-  <!-- ===== Competition photos ===== -->
-  <section class="sec" id="season">
-    <div class="wrap">
-      <div class="wall">
-        <div class="ph ph--hover w4 h2"><img src="assets/photos/pit-1400.webp" srcset="assets/photos/pit-800.webp 800w, assets/photos/pit-1400.webp 1400w" sizes="(min-width: 760px) 66vw, 100vw" alt="The team crowds around the robot in the pit tent" width="1400" height="933" loading="lazy" decoding="async"></div>
-        <div class="ph ph--hover w2"><img src="assets/photos/build-800.webp" srcset="assets/photos/build-800.webp 800w, assets/photos/build-1400.webp 1400w" sizes="(min-width: 760px) 33vw, 50vw" alt="A team member leans into the robot to adjust the flywheel launcher" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="ph ph--hover w2"><img src="assets/photos/crowd-800.webp" srcset="assets/photos/crowd-420.webp 420w, assets/photos/crowd-800.webp 800w" sizes="(min-width: 760px) 33vw, 50vw" alt="Teammates in the stands with purple pom-poms and a Chaotic Current sign" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="ph ph--hover w3 h2"><img src="assets/photos/match-1400.webp" srcset="assets/photos/match-800.webp 800w, assets/photos/match-1400.webp 1400w" sizes="(min-width: 760px) 50vw, 50vw" alt="Drive team at the field during a match with game balls on the floor" width="1400" height="933" loading="lazy" decoding="async"></div>
-        <div class="ph ph--hover w3 h2"><img src="assets/photos/drivers-1400.webp" srcset="assets/photos/drivers-800.webp 800w, assets/photos/drivers-1400.webp 1400w" sizes="(min-width: 760px) 50vw, 50vw" alt="Drivers watch the match clock at the field edge as the referee looks on" width="1400" height="933" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== Outreach ===== -->
   <section class="sec sec--alt" id="outreach">
     <div class="wrap reach">
@@ -139,6 +126,13 @@
 
   <!-- ===== Team ===== -->
   <section class="sec" id="team">
+    <div class="team__bg" aria-hidden="true">
+      <img src="assets/photos/pit-800.webp" srcset="assets/photos/pit-800.webp 800w, assets/photos/pit-1400.webp 1400w" sizes="40vw" alt="" loading="lazy" decoding="async">
+      <img src="assets/photos/crowd-800.webp" srcset="assets/photos/crowd-420.webp 420w, assets/photos/crowd-800.webp 800w" sizes="30vw" alt="" loading="lazy" decoding="async">
+      <img src="assets/photos/build-800.webp" alt="" loading="lazy" decoding="async">
+      <img src="assets/photos/match-800.webp" srcset="assets/photos/match-800.webp 800w, assets/photos/match-1400.webp 1400w" sizes="40vw" alt="" loading="lazy" decoding="async">
+      <img src="assets/photos/drivers-800.webp" srcset="assets/photos/drivers-420.webp 420w, assets/photos/drivers-800.webp 800w" sizes="30vw" alt="" loading="lazy" decoding="async">
+    </div>
     <div class="wrap">
       <h2 class="sec__h">Team</h2>
       <ul class="roster">
@@ -170,12 +164,9 @@
       <div class="logos">
         <div class="logo-tile"><img src="assets/sponsors/firefly.svg" alt="Firefly Aerospace" width="750" height="120" loading="lazy"></div>
         <div class="logo-tile logo-tile--light"><img src="assets/sponsors/qualcomm-logo.png" alt="Qualcomm" width="516" height="114" loading="lazy"></div>
+        <div class="logo-tile"><img src="assets/sponsors/interstate.png" alt="Interstate Advanced Materials" width="375" height="79" loading="lazy"></div>
       </div>
-      <div class="tier-lines">
-        <p><b>Any amount</b> puts your logo on our website and booth.</p>
-        <p><b>$500+</b> adds a spotlight on our social media.</p>
-        <p><b>$1,000+</b> puts your logo on the robot.</p>
-      </div>
+      <p class="spons-contact">Interested in sponsoring us? Email <a class="link" href="mailto:vrhsengineeringclub@gmail.com">vrhsengineeringclub@gmail.com</a></p>
     </div>
   </section>
 
@@ -239,7 +230,7 @@
         <li><a href="#donate">Donate</a></li>
       </ul>
     </div>
-    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Chaotic Current, FTC Team 21438</span><span>Sponsored by Firefly Aerospace and Qualcomm</span></div>
+    <div class="foot__legal"><span>&copy; <span data-year>2026</span> Chaotic Current, FTC Team 21438</span><span>Sponsored by Firefly Aerospace, Qualcomm and Interstate Advanced Materials</span></div>
   </div>
 </footer>
 </body>
