@@ -745,3 +745,34 @@ h3 { font-weight: 700; }
 @media (min-width: 640px) { .logos { grid-template-columns: repeat(3, 1fr); } }
 .spons-contact { margin-top: clamp(28px, 4vw, 44px); font-size: clamp(18px, 1.6vw, 22px); color: var(--ink-2); }
 .spons-contact a { color: var(--volt); font-weight: 600; overflow-wrap: anywhere; }
+
+/* team collage covers the whole section; fades to lavender only at the very end */
+.team__bg { grid-template-columns: 5fr 3fr 4fr; grid-template-rows: 1fr 1fr 1fr; grid-template-areas: "a b c" "a e c" "d e c"; }
+.team__bg img:nth-child(n) { grid-row: auto; display: block; }
+.team__bg img:nth-child(1) { grid-area: a; } .team__bg img:nth-child(2) { grid-area: b; } .team__bg img:nth-child(3) { grid-area: c; }
+.team__bg img:nth-child(4) { grid-area: d; } .team__bg img:nth-child(5) { grid-area: e; }
+.team__bg::after { background:
+  linear-gradient(180deg, rgba(242, 235, 255, 0) calc(100% - 220px), var(--lav) 100%),
+  linear-gradient(180deg, rgba(242, 235, 255, .35) 0, rgba(242, 235, 255, .72) 300px, rgba(242, 235, 255, .72) 100%),
+  linear-gradient(90deg, rgba(123, 47, 214, .22), rgba(123, 47, 214, 0) 60%); }
+@media (max-width: 759px) {
+  .team__bg { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; grid-template-areas: "a b" "a e" "d e"; }
+  .team__bg img:nth-child(3) { display: none; }
+  .team__bg::after { background:
+    linear-gradient(180deg, rgba(242, 235, 255, 0) calc(100% - 160px), var(--lav) 100%),
+    linear-gradient(180deg, rgba(242, 235, 255, .4) 0, rgba(242, 235, 255, .76) 220px, rgba(242, 235, 255, .76) 100%); }
+}
+.member h3, .member p { text-shadow: 0 0 10px rgba(242, 235, 255, .9); }
+
+/* outreach: compact */
+#outreach { padding: clamp(56px, 7vw, 96px) 0; }
+#outreach .reach__nums b { font-size: clamp(44px, 5vw, 68px); }
+#outreach .reach__text { gap: 22px; }
+#outreach .reach__pics { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#outreach .reach__pics .ph, #outreach .reach__pics .ph:first-child { grid-column: auto; aspect-ratio: 4 / 5; }
+@media (min-width: 960px) { #outreach .reach { align-items: center; } }
+.team__bg { grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "a a b" "c d d" "c e e"; }
+@media (max-width: 759px) {
+  .team__bg { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "b c" "d e"; }
+  .team__bg img:nth-child(3) { display: block; }
+}
