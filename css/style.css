@@ -725,3 +725,4 @@ h3 { font-weight: 700; }
   -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; }
 .ph--empty span { font-family: var(--f-head); font-weight: 900; font-variation-settings: "wdth" 80; text-transform: uppercase;
   font-size: clamp(56px, 8vw, 104px); color: var(--volt); letter-spacing: .02em; line-height: 1; }
+@media (min-width: 1024px) { .roster { grid-template-columns: repeat(5, 1fr); gap: 40px 20px; } }
