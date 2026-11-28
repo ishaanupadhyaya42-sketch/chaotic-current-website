@@ -776,3 +776,12 @@ h3 { font-weight: 700; }
   .team__bg { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "b c" "d e"; }
   .team__bg img:nth-child(3) { display: block; }
 }
+/* team fades into the white sponsors section */
+#team { background: linear-gradient(180deg, var(--lav) 0, var(--lav) calc(100% - 320px), var(--paper) 100%); }
+.team__bg::after { background:
+  linear-gradient(180deg, rgba(255, 255, 255, 0) calc(100% - 320px), rgba(242, 235, 255, .9) calc(100% - 140px), var(--paper) 100%),
+  linear-gradient(180deg, rgba(242, 235, 255, .35) 0, rgba(242, 235, 255, .72) 300px, rgba(242, 235, 255, .72) 100%),
+  linear-gradient(90deg, rgba(123, 47, 214, .22), rgba(123, 47, 214, 0) 60%); }
+@media (max-width: 759px) { .team__bg::after { background:
+  linear-gradient(180deg, rgba(255, 255, 255, 0) calc(100% - 240px), rgba(242, 235, 255, .9) calc(100% - 100px), var(--paper) 100%),
+  linear-gradient(180deg, rgba(242, 235, 255, .4) 0, rgba(242, 235, 255, .76) 220px, rgba(242, 235, 255, .76) 100%); } }
