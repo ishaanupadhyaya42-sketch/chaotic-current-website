@@ -117,6 +117,9 @@
       </article>`;
     }).join('') : '<p class="fs-none">No events listed yet.</p>';
 
+    const up = events.length - played.length;
+    $('.fs-meets__n').textContent = events.length ? [played.length && `${played.length} played`, up && `${up} upcoming`].filter(Boolean).join(' · ') : 'None yet';
+
     // awards
     const aw = $('.fs-awards');
     aw.hidden = !awards.length;
