@@ -836,3 +836,18 @@ h3 { font-weight: 700; }
 .fs-meets > summary:hover .fs-meets__arrow { border-color: var(--volt-hi); }
 .fs-meets > summary:focus-visible { outline: 2px solid var(--volt); outline-offset: 3px; }
 .fs-meets .fs-events { margin-top: clamp(28px, 4vw, 40px); }
+
+/* hero easter egg: hover a face in the podium photo to see a name tag */
+.portal__in { pointer-events: none; }
+.portal__in > * { pointer-events: auto; }
+.portal__egg-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: portalDrift 14s ease-out both; }
+.portal__egg { position: absolute; pointer-events: auto; border-radius: 50%; }
+.portal__egg[hidden], .portal.is-going .portal__egg { display: none; }
+.portal__egg-tip { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 4px; white-space: nowrap; opacity: 0; pointer-events: none;
+  font-family: var(--f-head); text-transform: uppercase; font-weight: 800; font-variation-settings: "wdth" 88; font-size: 15px; letter-spacing: .04em;
+  color: #fff; background: var(--volt); padding: 7px 22px 6px 10px; clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  transition: opacity .15s, translate .2s var(--ease); }
+.portal__egg:hover .portal__egg-tip { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .portal__egg-layer { animation: none; } }
+.portal__egg.is-below .portal__egg-tip { bottom: auto; top: calc(100% + 6px); translate: -50% -4px; }
+.portal__egg.is-below:hover .portal__egg-tip { translate: -50% 0; }

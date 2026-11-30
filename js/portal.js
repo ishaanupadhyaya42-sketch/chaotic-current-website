@@ -5,6 +5,7 @@
   if (!root) return;
   const slides = [...root.querySelectorAll('.portal__data li')].map((li) => ({
     src: li.dataset.src, srcset: li.dataset.srcset, title: li.dataset.title, text: li.dataset.text, alt: li.dataset.alt,
+    egg: li.dataset.egg && li.dataset.egg.split(',').map(Number), eggLabel: li.dataset.eggLabel,
   }));
   if (slides.length < 2) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,6 +18,24 @@
   const pauseBtn = root.querySelector('.portal__pause'), prevBtn = root.querySelector('.portal__prev'), nextBtn = root.querySelector('.portal__next');
   const DWELL = 6500;
   let i = 0, busy = false, playing = !reduce, timer = 0, visible = true;
+
+  // easter egg: a hidden hover spot on a face in one of the photos (data-egg = x,y,w,h as fractions of the photo)
+  const eggLayer = document.createElement('div'); eggLayer.className = 'portal__egg-layer';
+  eggLayer.innerHTML = '<span class="portal__egg" hidden><span class="portal__egg-tip"></span></span>';
+  root.appendChild(eggLayer);
+  const egg = eggLayer.firstChild, eggTip = egg.firstChild;
+  function placeEgg() {
+    const e = slides[i].egg;
+    egg.hidden = !e || !bg.naturalWidth;
+    if (egg.hidden) return;
+    const W = stage.clientWidth, H = stage.clientHeight, iw = bg.naturalWidth, ih = bg.naturalHeight;
+    const k = Math.max(W / iw, H / ih), ox = (W - iw * k) / 2, oy = (H - ih * k) / 2; // object-fit: cover, centered
+    Object.assign(egg.style, { left: `${ox + e[0] * iw * k}px`, top: `${oy + e[1] * ih * k}px`, width: `${e[2] * iw * k}px`, height: `${e[3] * ih * k}px` });
+    eggTip.textContent = slides[i].eggLabel || '';
+    egg.classList.toggle('is-below', oy + e[1] * ih * k < 44); // no room above the face: show the tag underneath
+  }
+  bg.addEventListener('load', placeEgg);
+  addEventListener('resize', placeEgg);
 
   const pad = (k) => String(k + 1).padStart(2, '0');
   const setImg = (img, s) => { img.srcset = s.srcset; img.src = s.src; img.alt = s.alt; };
@@ -38,6 +57,7 @@
     count.textContent = `${pad(k)} / ${String(slides.length).padStart(2, '0')}`;
     if (title) title.textContent = s.title;
     if (text) text.textContent = s.text;
+    placeEgg();
     const nx = slides[(k + 1) % slides.length];
     gate.setAttribute('aria-label', `Step through to the next place: ${nx.title}`);
     gate.querySelector('.portal__cta span').textContent = nx.title;
